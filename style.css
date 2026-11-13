@@ -1,3 +1,5 @@
+/* ===== Couleurs et espacements ===== */
+
 :root {
   --fond: #070a14;
   --surface: #121a2e;
@@ -7,6 +9,8 @@
   --texte-secondaire: #9a9aa6;
   --espace-section: 80px;
 }
+
+/* ===== Base de la page ===== */
 
 .container {
   max-width: 1400px;
@@ -21,6 +25,135 @@ body {
   margin: 0;
 }
 
+a {
+  color: var(--accent);
+}
+
+p {
+  color: var(--texte-secondaire);
+}
+
+/* ===== Effets réutilisables ===== */
+
+.accent {
+  color: var(--accent);
+}
+
+.neon {
+  text-shadow:
+    0 0 18px rgba(255, 107, 26, 0.75),
+    0 0 46px rgba(255, 107, 26, 0.4);
+}
+
+.balise {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent);
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 700;
+  vertical-align: 13px;
+  font-variant-ligatures: none;
+}
+
+/* ===== Barre du haut : logo, navigation, badge ===== */
+
+.barre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icone-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent);
+  box-shadow: 0 0 16px rgba(255, 107, 26, 0.5);
+  background-color: rgba(255, 107, 26, 0.1);
+  border: 1px solid rgba(255, 107, 26, 0.75);
+  font-size: 18px;
+}
+
+.logo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  color: var(--texte);
+}
+
+nav {
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  padding: 10px 24px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--texte-secondaire);
+  font-family: "JetBrains Mono", monospace;
+  white-space: nowrap;
+}
+
+.menu-actif {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 4px 12px;
+  gap: 16px;
+}
+
+.badge {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  color: var(--texte-secondaire);
+}
+
+.voyant {
+  display: flex;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s infinite;
+}
+
+/* ===== Accueil : texte de gauche ===== */
+
+.hero {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+}
+
 h1 {
   color: var(--texte);
   font-family: "Barlow", sans-serif;
@@ -33,26 +166,12 @@ h1 {
   margin-bottom: 40px;
 }
 
-.accent {
-  color: var(--accent);
-}
-
 .geant {
   font-size: 96px;
 }
 
 .grand {
   font-size: 80px;
-}
-
-.balise {
-  font-family: "JetBrains Mono", monospace;
-  color: var(--accent);
-  font-size: 30px;
-  font-style: normal;
-  font-weight: 700;
-  vertical-align: 13px;
-  font-variant-ligatures: none;
 }
 
 .slogan {
@@ -103,38 +222,7 @@ h1 {
   background-color: rgba(255, 107, 26, 0.1);
 }
 
-.logo {
-  font-family: "Barlow Condensed", sans-serif;
-  font-size: 28px;
-  color: var(--texte);
-}
-
-a {
-  color: var(--accent);
-}
-
-p {
-  color: var(--texte-secondaire);
-}
-
-main {
-  max-width: 650px;
-  margin: var(--espace-section) auto;
-  text-align: center;
-  scroll-margin-top: 300px;
-}
-
-section {
-  margin: var(--espace-section) 0;
-  scroll-margin-top: 40px;
-}
-
-.hero {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 40px;
-}
+/* ===== Accueil : vitrine et terminal ===== */
 
 .hero-fenetres {
   display: flex;
@@ -143,145 +231,7 @@ section {
   position: relative;
 }
 
-.projets {
-  display: flex;
-  gap: 20px;
-}
-
-.carte {
-  text-align: center;
-  transition: 0.2s;
-  flex: 1;
-  background-color: var(--surface);
-  border-radius: 10px;
-  padding: 20px;
-  border: 1px solid var(--bordure);
-}
-
-footer {
-  margin-top: 30px;
-}
-
-.carte:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transform: translateY(-4px);
-}
-
-h2 {
-  text-align: center;
-  font-family: "Barlow Condensed", sans-serif;
-  text-transform: uppercase;
-  font-style: italic;
-  font-size: 40px;
-}
-
-.neon {
-  text-shadow:
-    0 0 18px rgba(255, 107, 26, 0.75),
-    0 0 46px rgba(255, 107, 26, 0.4);
-}
-
-h2 .balise {
-  font-size: 26px;
-  vertical-align: 4px;
-}
-
-.marque {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icone-logo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  font-family: "JetBrains Mono", monospace;
-  color: var(--accent);
-  box-shadow: 0 0 16px rgba(255, 107, 26, 0.5);
-  background-color: rgba(255, 107, 26, 0.1);
-  border: 1px solid rgba(255, 107, 26, 0.75);
-  font-size: 18px;
-}
-
-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 24px;
-  margin: 0;
-  padding: 0;
-}
-
-nav a {
-  text-decoration: none;
-  color: var(--texte-secondaire);
-  font-family: "JetBrains Mono", monospace;
-  white-space: nowrap;
-}
-
-.menu-actif {
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  padding: 4px 12px;
-  gap: 16px;
-}
-
-.barre {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-nav {
-  background-color: var(--surface);
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  padding: 10px 24px;
-}
-
-.badge {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 14px;
-  color: var(--texte-secondaire);
-}
-
-.voyant {
-  display: flex;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.3;
-  }
-
-  100% {
-    opacity: 1;
-  }
-}
-
+/* .fenetre doit rester AVANT .fenetre-terminal : même précision, la dernière gagne */
 .fenetre {
   background-color: var(--surface);
   border: 1px solid var(--bordure);
@@ -331,6 +281,12 @@ nav {
   min-height: 200px;
 }
 
+.vitrine-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 .fenetre-terminal {
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
@@ -355,11 +311,58 @@ nav {
   color: var(--texte);
 }
 
-.vitrine-image {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
+/* ===== À propos ===== */
+
+main {
+  max-width: 650px;
+  margin: var(--espace-section) auto;
+  text-align: center;
+  scroll-margin-top: 300px;
 }
+
+/* ===== Sections : espacement et titres ===== */
+
+section {
+  margin: var(--espace-section) 0;
+  scroll-margin-top: 40px;
+}
+
+h2 {
+  text-align: center;
+  font-family: "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  font-style: italic;
+  font-size: 40px;
+}
+
+h2 .balise {
+  font-size: 26px;
+  vertical-align: 4px;
+}
+
+/* ===== Mes projets ===== */
+
+.projets {
+  display: flex;
+  gap: 20px;
+}
+
+.carte {
+  text-align: center;
+  transition: 0.2s;
+  flex: 1;
+  background-color: var(--surface);
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid var(--bordure);
+}
+
+.carte:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+/* ===== Contact ===== */
 
 form {
   display: flex;
@@ -393,6 +396,30 @@ button {
   border: none;
   cursor: pointer;
 }
+
+/* ===== Pied de page ===== */
+
+footer {
+  margin-top: 30px;
+}
+
+/* ===== Animations ===== */
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ===== Écrans plus petits (de la plus grande largeur à la plus petite) ===== */
 
 @media (max-width: 1480px) {
   .fenetre-terminal {
