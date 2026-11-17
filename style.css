@@ -55,6 +55,19 @@ p {
   font-variant-ligatures: none;
 }
 
+.apparition {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s,
+    transform 0.8s;
+}
+
+.apparition.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ===== Barre du haut : logo, navigation, badge ===== */
 
 .barre {
@@ -486,5 +499,15 @@ footer {
 
   .barre {
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apparition {
+    transform: none;
+    transition: none;
+  }
+  .voyant {
+    animation: none;
   }
 }

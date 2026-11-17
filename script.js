@@ -29,3 +29,19 @@ function ecrireLettre() {
   }
 }
 const minuteur = setInterval(ecrireLettre, 90);
+
+// Apparition des sections au défilement
+
+function montrerSection(rapports) {
+  for (const rapport of rapports) {
+    if (rapport.isIntersecting) {
+      rapport.target.classList.add("visible");
+    }
+  }
+}
+
+const guetteur = new IntersectionObserver(montrerSection);
+const sections = document.querySelectorAll(".apparition");
+for (const section of sections) {
+  guetteur.observe(section);
+}
